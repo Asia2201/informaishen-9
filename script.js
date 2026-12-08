@@ -93,7 +93,6 @@
     }
 
     function initSimulators() {
-        // Симулятор 1: Записи та поля таблиці БД
         const sim1Data = [
             { id: '1', name: 'Зошит', category: 'Канцтовари', price: '25 грн' },
             { id: '2', name: 'Фарби', category: 'Творчість', price: '80 грн' },
@@ -133,7 +132,6 @@
             });
         });
 
-        // Симулятор 2: Перегляд записів таблиці «Книги»
         const sim2Books = [
             { title: '«Основи БД»', pages: '140 стор.' },
             { title: '«Алгоритми»', pages: '220 стор.' },
@@ -173,7 +171,6 @@
             });
         }
 
-        // Симулятор 3: Фільтрація записів таблиці «Учні»
         const sim3Records = [
             { name: 'Оля • Робототехніка', score: 11, club: 'robot' },
             { name: 'Максим • Шахи', score: 7, club: 'chess' },
@@ -215,7 +212,6 @@
         });
         renderSim3('all');
 
-        // Симулятор 4: Підсумкові обчислення (кількість та сума)
         let orderRecords = [];
         function renderSim4() {
             const out = document.getElementById('sim4-output');
@@ -376,8 +372,7 @@
         details.forEach(function (d) {
             reportLines.push('- ' + d.label + ': ' + d.earned + '/' + d.max + ' б.');
         });
-        state.reportText = reportLines.join('
-');
+        state.reportText = reportLines.join('\n');
     }
 
     function finishWork() {
