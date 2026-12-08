@@ -16,19 +16,19 @@
         <p class="subtitle">Мобільний тренажер-помічник</p>
         
         <nav class="tabs-nav" aria-label="Навігація по аркушах">
-            <button class="tab-btn active" data-tab="sheet1" id="nav-sheet1">
+            <button type="button" class="tab-btn active" data-tab="sheet1" id="nav-sheet1">
                 <span class="tab-num">1</span>
                 <span class="tab-label">Учениця</span>
             </button>
-            <button class="tab-btn" data-tab="sheet2" id="nav-sheet2">
+            <button type="button" class="tab-btn" data-tab="sheet2" id="nav-sheet2">
                 <span class="tab-num">2</span>
                 <span class="tab-label">Теорія</span>
             </button>
-            <button class="tab-btn" data-tab="sheet3" id="nav-sheet3">
+            <button type="button" class="tab-btn" data-tab="sheet3" id="nav-sheet3">
                 <span class="tab-num">3</span>
                 <span class="tab-label">Завдання</span>
             </button>
-            <button class="tab-btn" data-tab="sheet4" id="nav-sheet4">
+            <button type="button" class="tab-btn" data-tab="sheet4" id="nav-sheet4">
                 <span class="tab-num">4</span>
                 <span class="tab-label">Звіт</span>
             </button>
@@ -52,14 +52,14 @@
                     </ul>
                 </div>
 
-                <form id="student-form" class="student-form">
+                <div id="student-form" class="student-form">
                     <div class="form-group">
                         <label for="student-name">Твоє прізвище та ім'я (ПІБ):</label>
-                        <input type="text" id="student-name" placeholder="Наприклад: Коваленко Софія" required>
+                        <input type="text" id="student-name" placeholder="Наприклад: Коваленко Софія">
                     </div>
                     <div class="form-group">
                         <label for="student-class">Твій клас:</label>
-                        <select id="student-class" required>
+                        <select id="student-class">
                             <option value="">-- Обери клас --</option>
                             <option value="9-А">9-А</option>
                             <option value="9-Б">9-Б</option>
@@ -69,8 +69,8 @@
                         </select>
                     </div>
                     <p id="form-error" class="error-msg hidden">Будь ласка, впиши своє ім'я та обери клас, щоб розпочати.</p>
-                    <button type="submit" class="btn btn-primary btn-block">Розпочати навчання →</button>
-                </form>
+                    <button type="button" id="start-btn" class="btn btn-primary btn-block">Розпочати навчання →</button>
+                </div>
             </div>
         </section>
 
@@ -203,7 +203,7 @@
                 </div>
 
                 <div class="nav-footer">
-                    <button type="button" class="btn btn-primary btn-block" onclick="switchTab('sheet3')">Перейти до завдань (Аркуш 3) →</button>
+                    <button type="button" class="btn btn-primary btn-block" id="go-sheet3-btn">Перейти до завдань (Аркуш 3) →</button>
                 </div>
             </div>
         </section>
@@ -276,7 +276,7 @@
                 </div>
             </div>
 
-            <!-- Блок 2: 2 тести на співвідношення (адаптовані під телефон через випадаючі списки) -->
+            <!-- Блок 2: 2 тести на співвідношення -->
             <div class="card task-card" id="q7-card">
                 <div class="q-header"><span class="q-num">Тест 7 (1 бал)</span><span class="q-type">На співвідношення</span></div>
                 <p class="q-text">Встанови відповідність між фрагментом коду та його дією (усі 3 пари мають бути правильними):</p>
@@ -345,7 +345,7 @@
                 </div>
             </div>
 
-            <!-- Блок 3: 2 тести з відкритою відповіддю (прості короткі відповіді, зручні для телефону) -->
+            <!-- Блок 3: 2 тести з відкритою відповіддю -->
             <div class="card task-card" id="q9-card">
                 <div class="q-header"><span class="q-num">Тест 9 (1 бал)</span><span class="q-type">Відкрита відповідь</span></div>
                 <p class="q-text">У колекції <code>cars</code> є 3 об'єкти зі швидкістю (<code>speed</code>): <code>120</code>, <code>180</code>, <code>90</code>.<br>Скільки об'єктів виведе програма з умовою <code>if car.speed &gt; 100:</code>? (Напиши тільки число)</p>
@@ -555,7 +555,7 @@
                 <div class="report-actions">
                     <button type="button" class="btn btn-primary btn-block" id="copy-report-btn">Скопіювати результат для вчителя 📋</button>
                     <button type="button" class="btn btn-outline btn-block" id="download-report-btn">Завантажити звіт файлом (.txt) ⬇️</button>
-                    <button type="button" class="btn btn-outline btn-block" onclick="switchTab('sheet3')">Повернутися до завдань</button>
+                    <button type="button" class="btn btn-outline btn-block" id="back-sheet3-btn">Повернутися до завдань</button>
                 </div>
                 <p id="copy-status" class="copy-status hidden">Результат скопійовано! Можеш надіслати його вчителю у Viber або Telegram.</p>
             </div>
