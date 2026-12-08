@@ -85,19 +85,25 @@
 
         state.studentName = nameVal;
         state.studentClass = classVal;
-        safeSetStorage('oop9_name', nameVal);
-        safeSetStorage('oop9_class', classVal);
+        safeSetStorage('db9_name', nameVal);
+        safeSetStorage('db9_class', classVal);
 
         updateReportHeader();
         switchTab('sheet2');
     }
 
     function initSimulators() {
+        // Симулятор 1: Записи та поля таблиці БД
         const sim1Data = [
-            { name: '"Сік"', price: '40' },
-            { name: '"Хліб"', price: '25' },
-            { name: '"Сир"', price: '90' }
+            { id: '1', name: 'Зошит', category: 'Канцтовари', price: '25 грн' },
+            { id: '2', name: 'Фарби', category: 'Творчість', price: '80 грн' },
+            { id: '3', name: 'Ручка', category: 'Канцтовари', price: '15 грн' }
         ];
+        const propLabels = {
+            name: 'Назва',
+            category: 'Категорія',
+            price: 'Ціна'
+        };
         let sim1Idx = 0;
         let sim1Prop = 'name';
 
@@ -107,8 +113,9 @@
             });
             const out = document.getElementById('sim1-output');
             if (out) {
-                const val = sim1Data[sim1Idx][sim1Prop];
-                out.innerHTML = 'Вираз: <code>products[' + sim1Idx + '].' + sim1Prop + '</code> → Результат: <strong>' + val + '</strong>';
+                const rec = sim1Data[sim1Idx];
+                const val = rec[sim1Prop];
+                out.innerHTML = 'Запис #' + rec.id + ', поле <strong>' + propLabels[sim1Prop] + '</strong> → <strong>' + val + '</strong>';
             }
         }
 
@@ -126,15 +133,16 @@
             });
         });
 
-        const sim2Pets = [
-            { name: 'Кіт', weight: '3 кг' },
-            { name: 'Пес', weight: '12 кг' },
-            { name: "Хом'як", weight: '0.1 кг' }
+        // Симулятор 2: Перегляд записів таблиці «Книги»
+        const sim2Books = [
+            { title: '«Основи БД»', pages: '140 стор.' },
+            { title: '«Алгоритми»', pages: '220 стор.' },
+            { title: '«SQL довідник»', pages: '95 стор.' }
         ];
         let sim2Step = -1;
 
         function renderSim2() {
-            sim2Pets.forEach(function (_, idx) {
+            sim2Books.forEach(function (_, idx) {
                 const el = document.getElementById('s2-item-' + idx);
                 if (el) {
                     el.classList.toggle('current', idx === sim2Step);
@@ -143,10 +151,10 @@
             const out = document.getElementById('sim2-output');
             if (!out) return;
             if (sim2Step === -1) {
-                out.innerHTML = 'Натисни кнопку нижче, щоб запустити цикл.';
+                out.innerHTML = 'Натисни кнопку нижче, щоб почати перегляд записів.';
             } else {
-                const p = sim2Pets[sim2Step];
-                out.innerHTML = 'Крок ' + (sim2Step + 1) + ' із 3: <code>item</code> = <strong>' + p.name + '</strong> (вага: ' + p.weight + ')';
+                const b = sim2Books[sim2Step];
+                out.innerHTML = 'Опрацьовано запис ' + (sim2Step + 1) + ' із 3: <strong>' + b.title + '</strong> (' + b.pages + ')';
             }
         }
 
@@ -154,7 +162,7 @@
         const resetBtn = document.getElementById('sim2-reset-btn');
         if (stepBtn) {
             stepBtn.addEventListener('click', function () {
-                sim2Step = (sim2Step + 1) % sim2Pets.length;
+                sim2Step = (sim2Step + 1) % sim2Books.length;
                 renderSim2();
             });
         }
@@ -165,11 +173,12 @@
             });
         }
 
-        const sim3Students = [
-            { name: 'Оля', grade: 11 },
-            { name: 'Максим', grade: 6 },
-            { name: 'Дарина', grade: 10 },
-            { name: 'Іван', grade: 8 }
+        // Симулятор 3: Фільтрація записів таблиці «Учні»
+        const sim3Records = [
+            { name: 'Оля • Робототехніка', score: 11, club: 'robot' },
+            { name: 'Максим • Шахи', score: 7, club: 'chess' },
+            { name: 'Дарина • Робототехніка', score: 12, club: 'robot' },
+            { name: 'Іван • Футбол', score: 8, club: 'football' }
         ];
 
         function renderSim3(cond) {
@@ -179,20 +188,20 @@
 
             listEl.innerHTML = '';
 
-            sim3Students.forEach(function (st) {
+            sim3Records.forEach(function (rec) {
                 let match = true;
-                if (cond === 'high') match = st.grade >= 10;
-                if (cond === 'pass') match = st.grade >= 7;
+                if (cond === 'high') match = rec.score >= 10;
+                if (cond === 'club') match = rec.club === 'robot';
 
                 const pill = document.createElement('div');
                 pill.className = 'student-pill ' + (match ? 'matched' : 'dimmed');
-                pill.innerHTML = '<span>' + st.name + '</span><strong>' + st.grade + ' б.</strong>';
+                pill.innerHTML = '<span>' + rec.name + '</span><strong>' + rec.score + ' б.</strong>';
                 listEl.appendChild(pill);
             });
 
-            if (cond === 'all') codeEl.innerHTML = "Умова: без фільтра (показані всі 4 об'єкти)";
-            if (cond === 'high') codeEl.innerHTML = 'Умова: <code>if st.grade &gt;= 10:</code> → знайдено 2 об'єкти';
-            if (cond === 'pass') codeEl.innerHTML = 'Умова: <code>if st.grade &gt;= 7:</code> → знайдено 3 об'єкти';
+            if (cond === 'all') codeEl.innerHTML = 'Умова вибірки: усі 4 записи таблиці';
+            if (cond === 'high') codeEl.innerHTML = 'Умова вибірки: <code>Бал &gt;= 10</code> → відібрано 2 записи';
+            if (cond === 'club') codeEl.innerHTML = 'Умова вибірки: <code>Гурток = "Робототехніка"</code> → відібрано 2 записи';
         }
 
         document.querySelectorAll('.sim3-btn').forEach(function (btn) {
@@ -206,26 +215,27 @@
         });
         renderSim3('all');
 
-        let cartItems = [];
+        // Симулятор 4: Підсумкові обчислення (кількість та сума)
+        let orderRecords = [];
         function renderSim4() {
             const out = document.getElementById('sim4-output');
             if (!out) return;
-            const total = cartItems.reduce(function (acc, item) {
+            const total = orderRecords.reduce(function (acc, item) {
                 return acc + item.price;
             }, 0);
-            const names = cartItems.length
-                ? cartItems.map(function (i) { return i.name; }).join(', ')
-                : 'порожньо';
+            const names = orderRecords.length
+                ? orderRecords.map(function (i) { return i.name; }).join(', ')
+                : 'записів немає';
             out.innerHTML =
-                "У колекції <code>cart</code>: <strong>" + cartItems.length + "</strong> об'єктів (" + names + ').<br>' +
-                'Сума <code>total</code>: <strong>' + total + ' грн</strong>.';
+                'Кількість записів: <strong>' + orderRecords.length + '</strong> (' + names + ').<br>' +
+                'Загальна сума: <strong>' + total + ' грн</strong>.';
         }
 
         document.querySelectorAll('.sim4-add').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                const name = btn.getAttribute('data-name') || 'Товар';
+                const name = btn.getAttribute('data-name') || 'Запис';
                 const price = parseInt(btn.getAttribute('data-price'), 10) || 0;
-                cartItems.push({ name: name, price: price });
+                orderRecords.push({ name: name, price: price });
                 renderSim4();
             });
         });
@@ -233,7 +243,7 @@
         const clearBtn = document.getElementById('sim4-clear');
         if (clearBtn) {
             clearBtn.addEventListener('click', function () {
-                cartItems = [];
+                orderRecords = [];
                 renderSim4();
             });
         }
@@ -249,12 +259,12 @@
         const details = [];
 
         const singleTests = [
-            { id: 'q1', label: 'Тест 1 (Поняття колекції)', correct: 'b' },
-            { id: 'q2', label: 'Тест 2 (Звернення до поля)', correct: 'a' },
-            { id: 'q3', label: 'Тест 3 (Цикл перебору)', correct: 'b' },
-            { id: 'q4', label: 'Тест 4 (Початковий індекс)', correct: 'b' },
-            { id: 'q5', label: 'Тест 5 (Призначення if)', correct: 'a' },
-            { id: 'q6', label: 'Тест 6 (Початкова сума)', correct: 'b' }
+            { id: 'q1', label: 'Тест 1 (Таблиця як колекція даних)', correct: 'a' },
+            { id: 'q2', label: 'Тест 2 (Поняття запису)', correct: 'b' },
+            { id: 'q3', label: 'Тест 3 (Поняття поля)', correct: 'a' },
+            { id: 'q4', label: 'Тест 4 (Фільтрація за умовою)', correct: 'b' },
+            { id: 'q5', label: 'Тест 5 (Кількість записів)', correct: 'a' },
+            { id: 'q6', label: 'Тест 6 (Ключове поле)', correct: 'b' }
         ];
 
         singleTests.forEach(function (t) {
@@ -265,52 +275,52 @@
         });
 
         const q7ok = (
-            document.getElementById('q7-1').value === 'count' &&
-            document.getElementById('q7-2').value === 'first' &&
-            document.getElementById('q7-3').value === 'loop'
+            document.getElementById('q7-1').value === 'table' &&
+            document.getElementById('q7-2').value === 'record' &&
+            document.getElementById('q7-3').value === 'field'
         );
         if (q7ok) totalPoints += 1;
-        details.push({ label: 'Тест 7 (Співвідношення: код і дія)', earned: q7ok ? 1 : 0, max: 1 });
+        details.push({ label: 'Тест 7 (Співвідношення: елементи таблиці БД)', earned: q7ok ? 1 : 0, max: 1 });
 
         const q8ok = (
             document.getElementById('q8-1').value === 'filter' &&
             document.getElementById('q8-2').value === 'sum' &&
-            document.getElementById('q8-3').value === 'show'
+            document.getElementById('q8-3').value === 'sort'
         );
         if (q8ok) totalPoints += 1;
-        details.push({ label: 'Тест 8 (Співвідношення: задача і рядок)', earned: q8ok ? 1 : 0, max: 1 });
+        details.push({ label: 'Тест 8 (Співвідношення: операції над даними)', earned: q8ok ? 1 : 0, max: 1 });
 
         const q9raw = document.getElementById('q9-input').value.trim();
         const q9ok = (q9raw === '2');
         if (q9ok) totalPoints += 1;
-        details.push({ label: 'Тест 9 (Відкрита відповідь: фільтр швидкості)', earned: q9ok ? 1 : 0, max: 1 });
+        details.push({ label: 'Тест 9 (Відкрита відповідь: фільтрація поїздок)', earned: q9ok ? 1 : 0, max: 1 });
 
-        const q10raw = document.getElementById('q10-input').value.trim().toLowerCase().replace(/\./g, '');
-        const q10ok = (q10raw === 'age');
+        const q10raw = document.getElementById('q10-input').value.trim().toLowerCase().replace(/[.!?]/g, '');
+        const q10ok = (q10raw === 'запис' || q10raw === 'рядок');
         if (q10ok) totalPoints += 1;
-        details.push({ label: 'Тест 10 (Відкрита відповідь: властивість age)', earned: q10ok ? 1 : 0, max: 1 });
+        details.push({ label: 'Тест 10 (Відкрита відповідь: рядок таблиці БД)', earned: q10ok ? 1 : 0, max: 1 });
 
         let p1pts = 0;
-        if (document.getElementById('p1-1').value === 'for') p1pts += 1;
+        if (document.getElementById('p1-1').value === 'books') p1pts += 1;
         if (document.getElementById('p1-2').value === 'cond') p1pts += 1;
-        if (document.getElementById('p1-3').value === 'print') p1pts += 1;
+        if (document.getElementById('p1-3').value === 'show') p1pts += 1;
         totalPoints += p1pts;
-        details.push({ label: 'Практика 1 («Мій плейлист»)', earned: p1pts, max: 3 });
+        details.push({ label: 'Практика 1 («Шкільна бібліотека»)', earned: p1pts, max: 3 });
 
         let p2pts = 0;
         if (document.getElementById('p2-1').value === 'init') p2pts += 1;
         if (document.getElementById('p2-2').value === 'loop') p2pts += 1;
         if (document.getElementById('p2-3').value === 'add') p2pts += 1;
         totalPoints += p2pts;
-        details.push({ label: 'Практика 2 («Вартість покупок»)', earned: p2pts, max: 3 });
+        details.push({ label: 'Практика 2 («Продажі у шкільному буфеті»)', earned: p2pts, max: 3 });
 
         let p3pts = 0;
         if (document.getElementById('p3-1').value === '4') p3pts += 1;
-        if (document.getElementById('p3-2').value === 'Сніжок') p3pts += 1;
-        if (document.getElementById('p3-3').value === '2') p3pts += 1;
-        if (document.getElementById('p3-4').value === '12') p3pts += 1;
+        if (document.getElementById('p3-2').value === 'Ботанічний сад') p3pts += 1;
+        if (document.getElementById('p3-3').value === '3') p3pts += 1;
+        if (document.getElementById('p3-4').value === '500') p3pts += 1;
         totalPoints += p3pts;
-        details.push({ label: 'Практика 3 («Тварини у притулку»)', earned: p3pts, max: 4 });
+        details.push({ label: 'Практика 3 («Екскурсії 9 класу»)', earned: p3pts, max: 4 });
 
         const schoolGrade = Number((totalPoints / 2).toFixed(1)).toString().replace('.0', '');
 
@@ -327,13 +337,13 @@
 
         const banner = document.getElementById('rep-feedback-banner');
         if (totalPoints >= 17) {
-            banner.textContent = "Чудовий результат! Ти відмінно розібралася з колекціями об'єктів!";
+            banner.textContent = 'Чудовий результат! Ти впевнено опрацьовуєш колекції даних у базах даних!';
         } else if (totalPoints >= 12) {
-            banner.textContent = 'Добра робота! Основні дії з колекціями засвоєно успішно.';
+            banner.textContent = 'Добра робота! Основні поняття та операції з таблицями БД засвоєно успішно.';
         } else if (totalPoints >= 6) {
             banner.textContent = 'Непоганий старт! Можеш переглянути симулятори на Аркуші 2 і спробувати покращити результат.';
         } else {
-            banner.textContent = 'Варто ще раз переглянути приклади на Аркуші 2 («Теорія») і повторити спробу.';
+            banner.textContent = 'Варто ще раз переглянути матеріали на Аркуші 2 («Теорія») і повторити спробу.';
         }
 
         const listEl = document.getElementById('rep-details-list');
@@ -352,8 +362,8 @@
         const dateStr = new Date().toLocaleDateString('uk-UA');
         const reportLines = [
             'ЗВІТ ПРО ВИКОНАННЯ НАВЧАЛЬНОЇ РОБОТИ',
-            'Предмет: Інформатика (ООП, 9 клас)',
-            'Тема: Опрацювання елементів колекції',
+            'Предмет: Інформатика (Бази даних, 9 клас)',
+            'Тема: Опрацювання елементів колекції даних',
             'Учениця: ' + state.studentName,
             'Клас: ' + state.studentClass,
             'Дата: ' + dateStr,
@@ -421,15 +431,14 @@
         const a = document.createElement('a');
         const safeName = (state.studentName || 'uchenytsya').replace(/\s+/g, '_');
         a.href = url;
-        a.download = 'Zvit_OOP_9klas_' + safeName + '.txt';
+        a.download = 'Zvit_BD_9klas_' + safeName + '.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
     }
 
-    // Робимо ключові дії доступними одразу для inline-обробників
-    window.oopApp = {
+    window.dbApp = {
         switchTab: switchTab,
         handleStartClick: handleStartClick,
         finishWork: finishWork,
@@ -441,8 +450,8 @@
         const nameInput = document.getElementById('student-name');
         const classSelect = document.getElementById('student-class');
 
-        const savedName = safeGetStorage('oop9_name');
-        const savedClass = safeGetStorage('oop9_class');
+        const savedName = safeGetStorage('db9_name');
+        const savedClass = safeGetStorage('db9_class');
         if (savedName && nameInput) {
             nameInput.value = savedName;
             state.studentName = savedName;
