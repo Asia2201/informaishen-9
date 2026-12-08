@@ -16,19 +16,19 @@
         <p class="subtitle">Мобільний тренажер-помічник</p>
         
         <nav class="tabs-nav" aria-label="Навігація по аркушах">
-            <button type="button" class="tab-btn active" data-tab="sheet1" id="nav-sheet1">
+            <button type="button" class="tab-btn active" data-tab="sheet1" id="nav-sheet1" onclick="window.oopApp && window.oopApp.switchTab('sheet1')">
                 <span class="tab-num">1</span>
                 <span class="tab-label">Учениця</span>
             </button>
-            <button type="button" class="tab-btn" data-tab="sheet2" id="nav-sheet2">
+            <button type="button" class="tab-btn" data-tab="sheet2" id="nav-sheet2" onclick="window.oopApp && window.oopApp.switchTab('sheet2')">
                 <span class="tab-num">2</span>
                 <span class="tab-label">Теорія</span>
             </button>
-            <button type="button" class="tab-btn" data-tab="sheet3" id="nav-sheet3">
+            <button type="button" class="tab-btn" data-tab="sheet3" id="nav-sheet3" onclick="window.oopApp && window.oopApp.switchTab('sheet3')">
                 <span class="tab-num">3</span>
                 <span class="tab-label">Завдання</span>
             </button>
-            <button type="button" class="tab-btn" data-tab="sheet4" id="nav-sheet4">
+            <button type="button" class="tab-btn" data-tab="sheet4" id="nav-sheet4" onclick="window.oopApp && window.oopApp.switchTab('sheet4')">
                 <span class="tab-num">4</span>
                 <span class="tab-label">Звіт</span>
             </button>
@@ -69,7 +69,7 @@
                         </select>
                     </div>
                     <p id="form-error" class="error-msg hidden">Будь ласка, впиши своє ім'я та обери клас, щоб розпочати.</p>
-                    <button type="button" id="start-btn" class="btn btn-primary btn-block">Розпочати навчання →</button>
+                    <button type="button" id="start-btn" class="btn btn-primary btn-block" onclick="window.oopApp && window.oopApp.handleStartClick()">Розпочати навчання →</button>
                 </div>
             </div>
         </section>
@@ -203,7 +203,7 @@
                 </div>
 
                 <div class="nav-footer">
-                    <button type="button" class="btn btn-primary btn-block" id="go-sheet3-btn">Перейти до завдань (Аркуш 3) →</button>
+                    <button type="button" class="btn btn-primary btn-block" id="go-sheet3-btn" onclick="window.oopApp && window.oopApp.switchTab('sheet3')">Перейти до завдань (Аркуш 3) →</button>
                 </div>
             </div>
         </section>
@@ -500,7 +500,7 @@
             </div>
 
             <div class="card submit-card">
-                <button type="button" class="btn btn-primary btn-block btn-lg" id="finish-btn">Завершити роботу та отримати оцінку ✓</button>
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="finish-btn" onclick="window.oopApp && window.oopApp.finishWork()">Завершити роботу та отримати оцінку ✓</button>
             </div>
         </section>
 
@@ -553,9 +553,9 @@
                 </div>
 
                 <div class="report-actions">
-                    <button type="button" class="btn btn-primary btn-block" id="copy-report-btn">Скопіювати результат для вчителя 📋</button>
-                    <button type="button" class="btn btn-outline btn-block" id="download-report-btn">Завантажити звіт файлом (.txt) ⬇️</button>
-                    <button type="button" class="btn btn-outline btn-block" id="back-sheet3-btn">Повернутися до завдань</button>
+                    <button type="button" class="btn btn-primary btn-block" id="copy-report-btn" onclick="window.oopApp && window.oopApp.copyReport()">Скопіювати результат для вчителя 📋</button>
+                    <button type="button" class="btn btn-outline btn-block" id="download-report-btn" onclick="window.oopApp && window.oopApp.downloadReport()">Завантажити звіт файлом (.txt) ⬇️</button>
+                    <button type="button" class="btn btn-outline btn-block" id="back-sheet3-btn" onclick="window.oopApp && window.oopApp.switchTab('sheet3')">Повернутися до завдань</button>
                 </div>
                 <p id="copy-status" class="copy-status hidden">Результат скопійовано! Можеш надіслати його вчителю у Viber або Telegram.</p>
             </div>
