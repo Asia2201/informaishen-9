@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ООП 9 клас: Опрацювання елементів колекції</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-top">
+            <span class="badge">9 клас • ООП</span>
+            <span class="score-pill" id="live-score-pill">Бали: 0 / 20</span>
+        </div>
+        <h1>Опрацювання елементів колекції</h1>
+        <p class="subtitle">Мобільний тренажер-помічник</p>
+        
+        <nav class="tabs-nav" aria-label="Навігація по аркушах">
+            <button class="tab-btn active" data-tab="sheet1" id="nav-sheet1">
+                <span class="tab-num">1</span>
+                <span class="tab-label">Учениця</span>
+            </button>
+            <button class="tab-btn" data-tab="sheet2" id="nav-sheet2">
+                <span class="tab-num">2</span>
+                <span class="tab-label">Теорія</span>
+            </button>
+            <button class="tab-btn" data-tab="sheet3" id="nav-sheet3">
+                <span class="tab-num">3</span>
+                <span class="tab-label">Завдання</span>
+            </button>
+            <button class="tab-btn" data-tab="sheet4" id="nav-sheet4">
+                <span class="tab-num">4</span>
+                <span class="tab-label">Звіт</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- ==================== АРКУШ 1: ПІБ та клас ==================== -->
+        <section id="sheet1" class="sheet active">
+            <div class="card welcome-card">
+                <div class="icon-circle">🌿</div>
+                <h2>Вітаємо на уроці інформатики!</h2>
+                <p>Цей тренажер створено спеціально для роботи зі смартфона. Тобі не потрібен комп'ютер — усі завдання виконуються прямо на екрані телефону.</p>
+                
+                <div class="info-box">
+                    <strong>Як оцінюється робота?</strong>
+                    <ul>
+                        <li>Максимум за роботу: <strong>20 балів</strong>.</li>
+                        <li>Це дорівнює <strong>10 балам</strong> у шкільному журналі (кожні 2 бали = 1 шкільний бал).</li>
+                        <li>У теорії є підказки та симулятори, які допоможуть виконати все легко!</li>
+                    </ul>
+                </div>
+
+                <form id="student-form" class="student-form">
+                    <div class="form-group">
+                        <label for="student-name">Твоє прізвище та ім'я (ПІБ):</label>
+                        <input type="text" id="student-name" placeholder="Наприклад: Коваленко Софія" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-class">Твій клас:</label>
+                        <select id="student-class" required>
+                            <option value="">-- Обери клас --</option>
+                            <option value="9-А">9-А</option>
+                            <option value="9-Б">9-Б</option>
+                            <option value="9-В">9-В</option>
+                            <option value="9-Г">9-Г</option>
+                            <option value="9 клас">9 клас</option>
+                        </select>
+                    </div>
+                    <p id="form-error" class="error-msg hidden">Будь ласка, впиши своє ім'я та обери клас, щоб розпочати.</p>
+                    <button type="submit" class="btn btn-primary btn-block">Розпочати навчання →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== АРКУШ 2: Теорія та 4 симулятори ==================== -->
+        <section id="sheet2" class="sheet">
+            <div class="card">
+                <h2>1. Що таке колекція об'єктів в ООП?</h2>
+                <p>В об'єктно-орієнтованому програмуванні (ООП) ми описуємо предмети реального світу як <strong>об'єкти</strong>. Наприклад, учень, товар у магазині або пісня у плейлисті.</p>
+                <p>Коли таких об'єктів багато, їх складають у <strong>колекцію</strong> (список), наприклад: <code>students = [учень1, учень2, учень3]</code>.</p>
+                
+                <div class="example-card">
+                    <div class="example-title">Приклад одного об'єкта «Товар» (Product):</div>
+                    <div class="code-block">
+                        <span class="kw">class</span> Product:<br>
+                        &nbsp;&nbsp;<span class="prop">name</span> = <span class="str">"Яблуко"</span> &nbsp;&nbsp;<span class="cmt"># назва</span><br>
+                        &nbsp;&nbsp;<span class="prop">price</span> = <span class="num">25</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># ціна (грн)</span>
+                    </div>
+                    <p class="small-note">Щоб дізнатися ціну об'єкта <code>item</code>, ми ставимо крапку: <code>item.price</code>.</p>
+                </div>
+
+                <!-- СИМУЛЯТОР 1 -->
+                <div class="simulator-box">
+                    <div class="sim-header">
+                        <span class="sim-badge">Симулятор 1</span>
+                        <h3>Доступ до властивостей об'єкта</h3>
+                    </div>
+                    <p class="sim-desc">Натискай на кнопки, щоб побачити, як програма звертається до полів об'єкта в колекції <code>products</code>:</p>
+                    
+                    <div class="sim-visual-list" id="sim1-cards">
+                        <div class="obj-chip active" data-idx="0">products[0]<br><small>Сік • 40 грн</small></div>
+                        <div class="obj-chip" data-idx="1">products[1]<br><small>Хліб • 25 грн</small></div>
+                        <div class="obj-chip" data-idx="2">products[2]<br><small>Сир • 90 грн</small></div>
+                    </div>
+
+                    <div class="sim-controls">
+                        <button type="button" class="btn btn-outline sim1-prop" data-prop="name">Показати .name</button>
+                        <button type="button" class="btn btn-outline sim1-prop" data-prop="price">Показати .price</button>
+                    </div>
+                    <div class="sim-console" id="sim1-output">
+                        Вираз: <code>products[0].name</code> → Результат: <strong>"Сік"</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. Перебір колекції циклом (for)</h2>
+                <p>Щоб опрацювати кожен об'єкт у колекції по черзі, використовують цикл <code>for</code>:</p>
+                <div class="code-block">
+                    <span class="kw">for</span> item <span class="kw">in</span> products:<br>
+                    &nbsp;&nbsp;print(item.name)
+                </div>
+                <p>Змінна <code>item</code> по черзі стає першим, другим, третім об'єктом зі списку.</p>
+
+                <!-- СИМУЛЯТОР 2 -->
+                <div class="simulator-box">
+                    <div class="sim-header">
+                        <span class="sim-badge">Симулятор 2</span>
+                        <h3>Кроковий перебір циклу for</h3>
+                    </div>
+                    <p class="sim-desc">Натискай «Наступний крок», щоб побачити, як цикл проходить по кожному об'єкту:</p>
+                    
+                    <div class="sim2-track" id="sim2-track">
+                        <div class="track-item" id="s2-item-0">0: Кіт (3 кг)</div>
+                        <div class="track-item" id="s2-item-1">1: Пес (12 кг)</div>
+                        <div class="track-item" id="s2-item-2">2: Хом'як (0.1 кг)</div>
+                    </div>
+
+                    <div class="sim-console" id="sim2-output">
+                        Натисни кнопку нижче, щоб запустити цикл.
+                    </div>
+                    <div class="sim-controls">
+                        <button type="button" class="btn btn-primary" id="sim2-step-btn">Наступний крок циклу ▶</button>
+                        <button type="button" class="btn btn-outline" id="sim2-reset-btn">Скинути</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Фільтрація (пошук за умовою)</h2>
+                <p>Дуже часто потрібно знайти не всі об'єкти, а лише ті, що підходять під умову. Для цього всередину циклу ставлять перевірку <code>if</code>:</p>
+                <div class="code-block">
+                    <span class="kw">for</span> p <span class="kw">in</span> products:<br>
+                    &nbsp;&nbsp;<span class="kw">if</span> p.price &gt; <span class="num">30</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print(p.name)
+                </div>
+
+                <!-- СИМУЛЯТОР 3 -->
+                <div class="simulator-box">
+                    <div class="sim-header">
+                        <span class="sim-badge">Симулятор 3</span>
+                        <h3>Фільтр оцінок учнів</h3>
+                    </div>
+                    <p class="sim-desc">Обери умову фільтрації, щоб відібрати учнів зі списку:</p>
+                    <div class="sim-controls">
+                        <button type="button" class="btn btn-outline sim3-btn active" data-cond="all">Усі учні</button>
+                        <button type="button" class="btn btn-outline sim3-btn" data-cond="high">Оцінка ≥ 10 (Відмінники)</button>
+                        <button type="button" class="btn btn-outline sim3-btn" data-cond="pass">Оцінка ≥ 7 (Достатній)</button>
+                    </div>
+                    <div class="sim3-list" id="sim3-list"></div>
+                    <div class="sim-console" id="sim3-code">Умова: без фільтра</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>4. Підрахунок суми та кількості</h2>
+                <p>Щоб знайти загальну суму (наприклад, вартість усіх покупок), створюють змінну <code>total = 0</code> до циклу і додають до неї значення на кожному кроці:</p>
+                <div class="code-block">
+                    total = <span class="num">0</span><br>
+                    <span class="kw">for</span> p <span class="kw">in</span> products:<br>
+                    &nbsp;&nbsp;total = total + p.price
+                </div>
+
+                <!-- СИМУЛЯТОР 4 -->
+                <div class="simulator-box">
+                    <div class="sim-header">
+                        <span class="sim-badge">Симулятор 4</span>
+                        <h3>Кошик покупок (Сума і кількість)</h3>
+                    </div>
+                    <p class="sim-desc">Додавай або прибирай товари у колекцію кошика і спостерігай за підрахунком:</p>
+                    <div class="sim-controls">
+                        <button type="button" class="btn btn-outline sim4-add" data-name="Зошит" data-price="15">+ Зошит (15 грн)</button>
+                        <button type="button" class="btn btn-outline sim4-add" data-name="Ручка" data-price="10">+ Ручка (10 грн)</button>
+                        <button type="button" class="btn btn-outline sim4-add" data-name="Пенал" data-price="85">+ Пенал (85 грн)</button>
+                    </div>
+                    <div class="sim-console" id="sim4-output">
+                        У колекції <code>cart</code>: <strong>0</strong> об'єктів.<br>
+                        Сума <code>total</code>: <strong>0 грн</strong>.
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="sim4-clear" style="margin-top:8px;">Очистити кошик</button>
+                </div>
+
+                <div class="nav-footer">
+                    <button type="button" class="btn btn-primary btn-block" onclick="switchTab('sheet3')">Перейти до завдань (Аркуш 3) →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== АРКУШ 3: 10 тестів + 3 практичні завдання ==================== -->
+        <section id="sheet3" class="sheet">
+            <div class="card section-intro">
+                <h2>Частина А. Тестові завдання (10 балів)</h2>
+                <p>Кожне правильне завдання дає <strong>1 бал</strong>. Потрібні підказки є на Аркуші 2 («Теорія»).</p>
+            </div>
+
+            <!-- Блок 1: 6 тестів з вибором однієї відповіді -->
+            <div class="card task-card" id="q1-card">
+                <div class="q-header"><span class="q-num">Тест 1 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">Що таке колекція об'єктів у програмуванні?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q1" value="a"><span>Один окремий рядок тексту</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="b"><span>Набір (список) об'єктів, об'єднаних під одним іменем</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="c"><span>Тільки числові змінні без властивостей</span></label>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q2-card">
+                <div class="q-header"><span class="q-num">Тест 2 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">Як правильно звернутися до властивості <code>name</code> об'єкта <code>book</code>?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q2" value="a"><span>book.name</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="b"><span>book + name</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="c"><span>name(book)</span></label>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q3-card">
+                <div class="q-header"><span class="q-num">Тест 3 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">Який оператор використовують для перебору всіх елементів колекції по черзі?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q3" value="a"><span>if</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="b"><span>for</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="c"><span>input</span></label>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q4-card">
+                <div class="q-header"><span class="q-num">Тест 4 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">З якого індексу (номера) починається нумерація елементів у списку?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q4" value="a"><span>З 1</span></label>
+                    <label class="option-item"><input type="radio" name="q4" value="b"><span>З 0</span></label>
+                    <label class="option-item"><input type="radio" name="q4" value="c"><span>З -1</span></label>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q5-card">
+                <div class="q-header"><span class="q-num">Тест 5 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">Для чого всередині циклу перебору колекції ставлять конструкцію <code>if</code>?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q5" value="a"><span>Для відбору (фільтрації) об'єктів за певною умовою</span></label>
+                    <label class="option-item"><input type="radio" name="q5" value="b"><span>Щоб зупинити роботу телефону</span></label>
+                    <label class="option-item"><input type="radio" name="q5" value="c"><span>Щоб створити новий клас</span></label>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q6-card">
+                <div class="q-header"><span class="q-num">Тест 6 (1 бал)</span><span class="q-type">Вибір відповіді</span></div>
+                <p class="q-text">Яке початкове значення зазвичай задають змінній <code>total</code> перед підрахунком суми елементів колекції?</p>
+                <div class="options-list">
+                    <label class="option-item"><input type="radio" name="q6" value="a"><span>total = 100</span></label>
+                    <label class="option-item"><input type="radio" name="q6" value="b"><span>total = 0</span></label>
+                    <label class="option-item"><input type="radio" name="q6" value="c"><span>total = "сума"</span></label>
+                </div>
+            </div>
+
+            <!-- Блок 2: 2 тести на співвідношення (адаптовані під телефон через випадаючі списки) -->
+            <div class="card task-card" id="q7-card">
+                <div class="q-header"><span class="q-num">Тест 7 (1 бал)</span><span class="q-type">На співвідношення</span></div>
+                <p class="q-text">Встанови відповідність між фрагментом коду та його дією (усі 3 пари мають бути правильними):</p>
+                <div class="match-list">
+                    <div class="match-row">
+                        <span class="match-left"><code>len(items)</code></span>
+                        <select id="q7-1" class="match-select">
+                            <option value="">-- обери дію --</option>
+                            <option value="count">Кількість елементів у колекції</option>
+                            <option value="first">Перший об'єкт колекції</option>
+                            <option value="loop">Цикл перебору колекції</option>
+                        </select>
+                    </div>
+                    <div class="match-row">
+                        <span class="match-left"><code>items[0]</code></span>
+                        <select id="q7-2" class="match-select">
+                            <option value="">-- обери дію --</option>
+                            <option value="count">Кількість елементів у колекції</option>
+                            <option value="first">Перший об'єкт колекції</option>
+                            <option value="loop">Цикл перебору колекції</option>
+                        </select>
+                    </div>
+                    <div class="match-row">
+                        <span class="match-left"><code>for x in items:</code></span>
+                        <select id="q7-3" class="match-select">
+                            <option value="">-- обери дію --</option>
+                            <option value="count">Кількість елементів у колекції</option>
+                            <option value="first">Перший об'єкт колекції</option>
+                            <option value="loop">Цикл перебору колекції</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card task-card" id="q8-card">
+                <div class="q-header"><span class="q-num">Тест 8 (1 бал)</span><span class="q-type">На співвідношення</span></div>
+                <p class="q-text">Співвіднеси задачу опрацювання колекції товарів (<code>p</code>) з потрібним рядком коду:</p>
+                <div class="match-list">
+                    <div class="match-row">
+                        <span class="match-left">Знайти дорожчі за 50 грн</span>
+                        <select id="q8-1" class="match-select">
+                            <option value="">-- обери код --</option>
+                            <option value="filter">if p.price &gt; 50:</option>
+                            <option value="sum">total += p.price</option>
+                            <option value="show">print(p.name)</option>
+                        </select>
+                    </div>
+                    <div class="match-row">
+                        <span class="match-left">Додати ціну до суми</span>
+                        <select id="q8-2" class="match-select">
+                            <option value="">-- обери код --</option>
+                            <option value="filter">if p.price &gt; 50:</option>
+                            <option value="sum">total += p.price</option>
+                            <option value="show">print(p.name)</option>
+                        </select>
+                    </div>
+                    <div class="match-row">
+                        <span class="match-left">Вивести назву товару</span>
+                        <select id="q8-3" class="match-select">
+                            <option value="">-- обери код --</option>
+                            <option value="filter">if p.price &gt; 50:</option>
+                            <option value="sum">total += p.price</option>
+                            <option value="show">print(p.name)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок 3: 2 тести з відкритою відповіддю (прості короткі відповіді, зручні для телефону) -->
+            <div class="card task-card" id="q9-card">
+                <div class="q-header"><span class="q-num">Тест 9 (1 бал)</span><span class="q-type">Відкрита відповідь</span></div>
+                <p class="q-text">У колекції <code>cars</code> є 3 об'єкти зі швидкістю (<code>speed</code>): <code>120</code>, <code>180</code>, <code>90</code>.<br>Скільки об'єктів виведе програма з умовою <code>if car.speed &gt; 100:</code>? (Напиши тільки число)</p>
+                <input type="text" id="q9-input" class="open-input" placeholder="Введи число, наприклад: 1">
+            </div>
+
+            <div class="card task-card" id="q10-card">
+                <div class="q-header"><span class="q-num">Тест 10 (1 бал)</span><span class="q-type">Відкрита відповідь</span></div>
+                <p class="q-text">Допиши пропущене слово замість <code>___</code>, щоб вивести вік (<code>age</code>) об'єкта <code>cat</code>:<br><code>print(cat.___)</code></p>
+                <input type="text" id="q10-input" class="open-input" placeholder="Введи одне слово англійською">
+            </div>
+
+            <!-- ЧАСТИНА Б: 3 ПРАКТИЧНІ ЗАВДАННЯ (10 балів разом: 3 + 3 + 4 = 10) -->
+            <div class="card section-intro">
+                <h2>Частина Б. Практичні завдання (10 балів)</h2>
+                <p>Виконай 3 інтерактивні практичні завдання прямо на телефоні. Код писати вручну не потрібно — обирай потрібні блоки зі списків!</p>
+            </div>
+
+            <!-- Практичне завдання 1 (3 бали) -->
+            <div class="card task-card" id="p1-card">
+                <div class="q-header"><span class="q-num">Практика 1 (3 бали)</span><span class="q-type">Конструктор коду</span></div>
+                <p class="q-text"><strong>Задача «Мій плейлист»:</strong> Є колекція пісень <code>songs</code>. Кожна пісня має назву (<code>title</code>) та тривалість у секундах (<code>sec</code>). Збери програму, яка виведе назви пісень, довших за 180 секунд:</p>
+                <div class="code-builder">
+                    <div class="builder-line">
+                        <span>1.</span>
+                        <select id="p1-1" class="code-select">
+                            <option value="">-- обери початок циклу --</option>
+                            <option value="for">for s in songs:</option>
+                            <option value="if">if s in songs:</option>
+                            <option value="print">print(songs)</option>
+                        </select>
+                    </div>
+                    <div class="builder-line indent-1">
+                        <span>2.</span>
+                        <select id="p1-2" class="code-select">
+                            <option value="">-- обери умову --</option>
+                            <option value="cond">if s.sec &gt; 180:</option>
+                            <option value="cond_wrong">if s.title == 180:</option>
+                            <option value="sum">total = total + 180</option>
+                        </select>
+                    </div>
+                    <div class="builder-line indent-2">
+                        <span>3.</span>
+                        <select id="p1-3" class="code-select">
+                            <option value="">-- обери виведення --</option>
+                            <option value="print">print(s.title)</option>
+                            <option value="print_sec">print(s.sec)</option>
+                            <option value="zero">s.sec = 0</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Практичне завдання 2 (3 бали) -->
+            <div class="card task-card" id="p2-card">
+                <div class="q-header"><span class="q-num">Практика 2 (3 бали)</span><span class="q-type">Конструктор коду</span></div>
+                <p class="q-text"><strong>Задача «Вартість покупок»:</strong> Є колекція товарів <code>cart</code>. Кожен товар має ціну (<code>price</code>). Збери програму, яка порахує загальну вартість усіх товарів у кошику:</p>
+                <div class="code-builder">
+                    <div class="builder-line">
+                        <span>1.</span>
+                        <select id="p2-1" class="code-select">
+                            <option value="">-- початкове значення суми --</option>
+                            <option value="init">total = 0</option>
+                            <option value="init_wrong">total = cart</option>
+                            <option value="init_one">total = 100</option>
+                        </select>
+                    </div>
+                    <div class="builder-line">
+                        <span>2.</span>
+                        <select id="p2-2" class="code-select">
+                            <option value="">-- цикл по кошику --</option>
+                            <option value="loop">for item in cart:</option>
+                            <option value="loop_wrong">for cart in item:</option>
+                            <option value="if">if item.price &gt; 0:</option>
+                        </select>
+                    </div>
+                    <div class="builder-line indent-1">
+                        <span>3.</span>
+                        <select id="p2-3" class="code-select">
+                            <option value="">-- додавання ціни --</option>
+                            <option value="add">total = total + item.price</option>
+                            <option value="add_wrong">total = item.name</option>
+                            <option value="sub">total = total - 1</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Практичне завдання 3 (4 бали) -->
+            <div class="card task-card" id="p3-card">
+                <div class="q-header"><span class="q-num">Практика 3 (4 бали)</span><span class="q-type">Аналіз колекції об'єктів</span></div>
+                <p class="q-text"><strong>Задача «Тварини у притулку»:</strong> Опрацюй таблицю об'єктів колекції <code>pets</code> та заповни результати роботи програми:</p>
+                
+                <div class="mini-table-wrap">
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>Об'єкт</th>
+                                <th>.name</th>
+                                <th>.type</th>
+                                <th>.age (років)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>pets[0]</td><td>Мурчик</td><td>кіт</td><td>2</td></tr>
+                            <tr><td>pets[1]</td><td>Рекс</td><td>пес</td><td>5</td></tr>
+                            <tr><td>pets[2]</td><td>Сніжок</td><td>кіт</td><td>4</td></tr>
+                            <tr><td>pets[3]</td><td>Бобік</td><td>пес</td><td>1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p3-questions">
+                    <div class="form-group">
+                        <label for="p3-1">1. Скільки всього об'єктів у колекції <code>pets</code>?</label>
+                        <select id="p3-1" class="code-select">
+                            <option value="">-- обери відповідь --</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="p3-2">2. Яке ім'я виведе команда <code>print(pets[2].name)</code>?</label>
+                        <select id="p3-2" class="code-select">
+                            <option value="">-- обери відповідь --</option>
+                            <option value="Мурчик">Мурчик</option>
+                            <option value="Рекс">Рекс</option>
+                            <option value="Сніжок">Сніжок</option>
+                            <option value="Бобік">Бобік</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="p3-3">3. Скільки тварин підійде під умову <code>if p.type == "кіт":</code>?</label>
+                        <select id="p3-3" class="code-select">
+                            <option value="">-- обери відповідь --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="p3-4">4. Чому дорівнює сума віку (<code>.age</code>) усіх 4 тварин разом?</label>
+                        <select id="p3-4" class="code-select">
+                            <option value="">-- обери відповідь --</option>
+                            <option value="10">10</option>
+                            <option value="12">12</option>
+                            <option value="14">14</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card submit-card">
+                <button type="button" class="btn btn-primary btn-block btn-lg" id="finish-btn">Завершити роботу та отримати оцінку ✓</button>
+            </div>
+        </section>
+
+        <!-- ==================== АРКУШ 4: Звіт з результатами ==================== -->
+        <section id="sheet4" class="sheet">
+            <div class="card report-card" id="report-container">
+                <div class="report-header">
+                    <span class="badge">Підсумковий звіт</span>
+                    <h2>Результати виконання роботи</h2>
+                    <p class="report-topic">Тема: «Опрацювання елементів колекції» (ООП, 9 клас)</p>
+                </div>
+
+                <div class="student-summary">
+                    <div class="summary-row">
+                        <span>Учениця:</span>
+                        <strong id="rep-name">Не вказано</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Клас:</span>
+                        <strong id="rep-class">Не вказано</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Дата:</span>
+                        <strong id="rep-date">—</strong>
+                    </div>
+                </div>
+
+                <div class="grades-showcase">
+                    <div class="grade-box">
+                        <span class="grade-label">Набрано балів</span>
+                        <span class="grade-value" id="rep-raw-score">0 / 20</span>
+                        <span class="grade-sub">максимум 20 балів</span>
+                    </div>
+                    <div class="grade-box highlight">
+                        <span class="grade-label">Шкільна оцінка</span>
+                        <span class="grade-value" id="rep-school-grade">0 / 10</span>
+                        <span class="grade-sub">переведено з 20 балів</span>
+                    </div>
+                </div>
+
+                <div id="rep-feedback-banner" class="feedback-banner">
+                    Перейди на Аркуш 3, виконай завдання та натисни «Завершити роботу», щоб побачити свою оцінку.
+                </div>
+
+                <div class="breakdown-section">
+                    <h3>Деталізація за завданнями</h3>
+                    <div id="rep-details-list" class="details-list">
+                        <p class="muted">Завдання ще не перевірені.</p>
+                    </div>
+                </div>
+
+                <div class="report-actions">
+                    <button type="button" class="btn btn-primary btn-block" id="copy-report-btn">Скопіювати результат для вчителя 📋</button>
+                    <button type="button" class="btn btn-outline btn-block" id="download-report-btn">Завантажити звіт файлом (.txt) ⬇️</button>
+                    <button type="button" class="btn btn-outline btn-block" onclick="switchTab('sheet3')">Повернутися до завдань</button>
+                </div>
+                <p id="copy-status" class="copy-status hidden">Результат скопійовано! Можеш надіслати його вчителю у Viber або Telegram.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Навчальний тренажер з інформатики • 9 клас (ООП)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
